@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<!-- Deklarasi kode website HTML5 -->
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil Kabupaten Demak</title>
+  <!--Judul website HTML-->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <!--Link untuk tampilkan pada website HTML-->
+  <style>
+  /* Pengaturan tampilan untuk seluruh tampilan website HTML */
+    /* RESET DASAR */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+  /* Pengaturan font pada website yaitu sans-serif */
+    html { scroll-behavior: smooth; }
+  /*Pengaturan tempo scroll pada website HTML*/
+    body {
+      background: linear-gradient(rgba(0,0,0,0.4),rgba(0,0,0,0.4)),
+      url(https://img.okezone.com/content/2023/05/26/337/2820742/sejarah-masjid-agung-demak-salah-satu-masjid-tertua-di-indonesia-6CBqvFBFCv.jpg);
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #fff;
+      padding-top: 90px;
+    }
+  /*Pengaturan latar belakang pada website HTML*/
+    /* ==== NAVBAR ==== */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background-color: #b3833b; /* coklat muda */
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 30px;
+      z-index: 999;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+    }
+    /* pembatas pada navbar yang berisi Logo, ketuk untuk mencari..., beranda, informasi, profil, kontak di navbar */
+    .navbar-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      font-weight: 600;
+      font-size: 18px;
+    }
+    /* logo Demak pada navbar */
+    .navbar-logo img {
+      margin-right: 10px;
+      height: 40px;
+    }
+    /* gaya gambar logo pada navbar dan dimensinya */
+    /* kolom pencarian di tengah navbar */
+    .search-container {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    /* gaya pada kolom pencarian di navbar dan tempat penyimpanan hasil pencarian */
+    .search-container input {
+      width: 280px;
+      padding: 8px 15px;
+      border-radius: 20px;
+      border: none;
+      outline: none;
+      text-align: center;
+      box-shadow: 0 0 8px rgba(0,0,0,0.2);
+    }
+    /* mengatur gaya pada input pencarian di navbar */
+    .navbar-menu {
+      display: flex;
+      gap: 20px;
+    }
+    /* gaya pada menu navigasi di navbar */
+    .navbar-menu a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    /* gaya pada link di menu navigasi navbar */
+    .navbar-menu a:hover { text-decoration: underline; }
+    /* efek hover pada link di menu navigasi navbar */
+    @media (max-width: 768px) {
+      .navbar { flex-direction: column; gap: 10px; }
+      .search-container { position: static; transform: none; }
+      .search-container input { width: 80%; }
+    }
+    /* pengaturan supaya website responsif untuk layar kecil */
+    @keyframes slideIn {
+      from { transform: translateY(-100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    /* animasi slide in untuk elemen pada website */
+    .header-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: auto;
+      margin-bottom: 10px;
+    }
+    /* pembungkus header yang berisi foto bupati, logo demak, dan foto wakil bupati */
+    .photo-box {
+      animation: slideIn 1s ease-out;
+      width: 150px;
+      height: 200px;
+      background: rgba(255,255,255,0.85);
+      box-shadow: 0 0 10px rgba(0,0,0,0.25);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 8px;
+    }
+    /* kotak foto untuk menampilkan foto bupati dan wakil bupati */
+    .photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 8px;
+    }
+    /* mengatur gaya pada gambar foto bupati dan wakil bupati */
+    .header { text-align: center; flex: 1; color: #fff; }
+    .header img { width: 90px; margin-bottom: 10px; }
+    /* gaya pada header yang berisi logo demak, profil kabupaten demak, dan slogan */
+    .container {
+      display: flex;
+      gap: 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+    /* kontainer utama yang membungkus sidebar dan konten yang letaknya disebelak kiri tabel */
+    .sidebar {
+      animation: slideIn 1s ease-out;
+      /* gaya pada sidebar yang berisi link-link menuju bagian tabel informasi kependudukan */
+      background: rgba(255, 255, 255, 0.88);
+      width: 25%;
+      padding: 20px;
+      border-radius: 12px;
+      color: #000;
+      box-shadow: 0 0 12px rgba(0,0,0,0.25);
+      height: fit-content;
+    }
+    /* sidebar yang berisi link-link menuju bagian tabel informasi kependudukan */
+    .sidebar li {
+      padding: 10px 12px;
+      background: #e6ebff;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+      text-align: center;
+      list-style: none;
+      font-weight: 500;
+      color:#000;
+    }
+    /* pengaturan gaya pada item list di sidebar */
+    .sidebar li:hover {
+      /* efek zoom pada item list di sidebar */
+      transform: scale(1.05);
+      background: #ffb303dc;
+      color: #2200ff;
+    }
+    /* efek hover pada item list di sidebar */
+    .content {
+      /* gaya pada konten utama yang berisi tabel informasi kependudukan */
+      animation: slideIn 1s ease-out;
+      /* animasi slide in saat website dijalankan */
+      width: 75%;
+      background: rgba(255,255,255,0.92);
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 0 12px rgba(0,0,0,0.25);
+      color: #000;
+    }
+    /* konten utama yang berisi tabel informasi kependudukan */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+    /* gaya pada tabel informasi kependudukan */
+    th, td {
+      border: 1px solid #ccc;
+      padding: 10px 12px;
+      text-align: center;
+      font-size: 14px;
+    }
+    /* gaya pada header dan sel tabel */
+    th { background-color: #d7b03a; color: #fff; font-weight: 600; }
+    tr:nth-child(even) { background-color: #f4f7ff; }
+    tr:hover { background-color: #ffed99; }
+    /* gaya pada baris tabel */
+    .highlight {
+      /* gaya untuk menyorot elemen yang dicari */
+      background-color: #ffff99;
+      background-color: #edc916 !important;
+      transition: background-color 0.5s;
+    }
+    /* gaya untuk menyorot elemen yang mengandung kata kunci yang dicari di seluruh halaman website */
+    .footer {
+      /* gaya pada footer yang berisi informasi kontak dan peta lokasi kantor pemerintah kabupaten demak */
+      text-align: center;
+      background: rgba(0,0,0,0.55);
+      border-top: 2px solid #d7b03a;
+      margin-top: 40px;
+      padding: 30px 10px;
+      animation: slideIn 1s ease-out;
+    }
+    /* membuat footer yang berisi informasi kontak dan peta lokasi kantor pemerintah kabupaten demak */
+
+    .footer img { width: 80px; display: block; margin: 0 auto 10px auto; }
+    /* gaya pada gambar logo di footer */
+
+    .footer-info {
+      /* gaya pada informasi kontak dan peta lokasi di footer */
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      max-width: 900px;
+      margin: 15px auto 0;
+      text-align: left;
+    }
+    /* tempat untuk membungkus informasi footer yang diatur dalam grid 4 kolom */
+
+    .footer-box { min-width: 180px; margin: 10px; color: #fff; }
+    /* kotak informasi di footer */
+    .footer-box h4 {
+      /* gaya pada judul kotak informasi di footer */
+      font-size: 15px;
+      color: #d7b03a;
+      margin-bottom: 6px;
+      border-bottom: 1px solid #d7b03a;
+      padding-bottom: 3px;
+    }
+    /* gaya pada judul kotak informasi di footer */
+  </style>
+  <!-- menutup kode Pengaturan gaya CSS untuk website HTML -->
+</head>
+<!-- menutup kode head pada website HTML -->
+<body>
+<!-- membuka kode body pada website HTML -->
+<!-- ====== NAVBAR ====== -->
+<div class="navbar">
+  <!-- navbar yang berisi logo dan nama Kabupaten Demak-->
+  <div class="navbar-logo">
+    <!-- logo demak -->
+    <img src="Logo_Demak.png" alt="Logo Demak">
+    <!-- menampilkan gambar logo dan nama kabupaten demak -->
+    <span>Kabupaten Demak</span>
+    <!-- menampilkan teks Kabupaten Demak di navbar -->
+  </div>
+  <!-- menutup kode kolom pencarian di navbar -->
+
+  <div class="search-container">
+    <!-- pembuatan kolom pencarian di navbar atas tepat di bagian tengah navbar -->
+    <input type="text" id="globalSearch" placeholder="Ketik untuk mencari...">
+    <!-- input teks untuk pencarian global di seluruh halaman -->
+  </div>
+ <!-- menutup kode kolom pencarian di navbar -->
+  <div class="navbar-menu">
+    <!-- menu navigasi di navbar -->
+    <a href="#">Beranda</a>
+    <!-- link beranda di navbar -->
+    <a href="#profil">Profil</a>
+    <!-- link profil di navbar -->
+    <a href="#layanan">Informasi</a>
+    <!-- link informasi di navbar -->
+    <a href="#kontak">Kontak</a>
+    <!-- link kontak di navbar -->
+  </div>
+  <!-- menutup kode menu navigasi di navbar -->
+</div>
+<!-- menutup kode navbar di sebelah kiri tabel -->
+
+<!-- ====== PROFIL ====== -->
+<div id="profil">
+  <!-- pembungkus profil kabupaten demak yang berisi foto bupati, logo demak, dan foto wakil bupati -->
+  <div class="header-wrapper">
+    <!-- pembungkus header yang berisi foto bupati, logo demak, dan foto wakil bupati -->
+    <div class="photo-box"><img src="Bup.jpg" alt="Foto Bupati"></div>
+    <!-- kotak foto untuk menampilkan foto bupati -->
+    <div class="header">
+      <!-- gaya pada header yang berisi logo demak, profil kabupaten demak, dan slogan -->
+      <img src="Logo_Demak.png" alt="Logo Demak">
+      <!-- menampilkan gambar logo demak di bagian tengah header -->
+      <h2>PROFIL KABUPATEN DEMAK</h2>
+      <!-- menampilkan teks profil kabupaten demak di bagian tengah header -->
+      <h3>Demak Semakin Bermartabat, Maju, dan Sejahtera</h3>
+      <!-- menampilkan slogan kabupaten demak di bagian tengah header -->
+    </div>
+    <!-- menutup kode header yang berisi logo demak, profil kabupaten demak, dan slogan -->
+    <div class="photo-box"><img src="wbup.jpg" alt="Foto Wakil Bupati"></div>
+    <!-- kotak foto untuk menampilkan foto wakil bupati -->
+  </div>
+  <!-- menutup kode pembungkus header yang berisi foto bupati, logo demak, dan foto wakil bupati -->
+  <div class="header-wrapper" style="margin-top: -10px; margin-bottom: 20px;">
+    <!-- pengaturan pembungkus untuk nama bupati dan wakil bupati -->
+    <div style="width:140px; text-align:center; font-weight:600; font-size:14px;">Ir.Dr. Kahfi Bagus Radana S.si.,M.Eng.,Ph.D<br><span style="font-size:12px; font-weight:400;">Bupati Demak</span></div>
+    <!-- menampilkan nama bupati di bagian kiri bawah foto bupati -->
+    <div style="flex:1;"></div>
+    <!-- memberi jarak antara nama bupati dan wakil bupati -->
+    <div style="width:140px; text-align:center; font-weight:600; font-size:14px;">Dr. Keyline Karina Pinem S.si.,M.Sc<br><span style="font-size:12px; font-weight:400;">Wakil Bupati Demak</span></div>
+    <!-- menampilkan nama wakil bupati di bagian kanan bawah foto wakil bupati -->
+  </div>
+  <!-- menutup kode pembungkus untuk nama bupati dan wakil bupati -->
+</div>
+<!-- menutup kode profil kabupaten demak yang berisi foto bupati, logo demak, dan foto wakil bupati -->
+
+<!-- ====== DESKRIPSI ====== -->
+<div style="max-width: 900px; margin: 20px auto; text-align: center;">
+  <!-- pembungkus deskripsi singkat tentang kabupaten demak -->
+  <p style="font-size: 16px; line-height: 1.6; background: rgba(0,0,0,0.4); padding: 15px; border-radius: 8px;">
+    <!-- mengatur ukuran font pada paragraf deskripsi singkat tentang kabupaten demak -->
+    Kabupaten Demak di Jawa Tengah memiliki keunggulan sosial budaya yang kuat sebagai salah satu pusat penyebaran Islam di Indonesia, ditandai dengan keberadaan Masjid Agung Demak dan peninggalan Wali Songo yang menjadikan wilayah ini sebagai tujuan wisata religi penting. Masyarakatnya dikenal memiliki tradisi keagamaan yang kental, gotong royong yang tinggi, serta kekayaan budaya lokal seperti Grebeg Besar dan tradisi Syawalan yang tetap lestari hingga kini. Secara geografis, Demak terletak di dataran pesisir utara Jawa yang strategis dengan akses transportasi yang baik dan lahan pertanian subur, menjadikannya sentra produksi pertanian, terutama padi, serta perikanan pesisir. Letak yang dekat dengan Kota Semarang juga memperkuat perannya dalam konektivitas ekonomi regional. Kombinasi antara potensi sumber daya alam pesisir yang melimpah dan kekayaan budaya religius menjadikan Demak memiliki daya saing dan nilai historis yang tinggi dalam pembangunan wilayahnya.
+  </p>
+  <!-- menutup kode paragraf deskripsi singkat tentang kabupaten demak -->
+</div>
+<!-- menutup kode pembungkus deskripsi singkat tentang kabupaten demak -->
+
+<!-- ====== LAYANAN / TABEL ====== -->
+<div class="container" id="layanan">
+  <!-- kontainer utama yang membungkus sidebar dan konten yang letaknya disebelak kiri tabel -->
+  <div class="sidebar">
+    <!-- sidebar yang berisi link-link menuju bagian tabel informasi kependudukan -->
+    <h3 style="text-align:center; margin-bottom:15px; color:#000000;">Menu Informasi</h3>
+    <!-- judul menu informasi di sidebar -->
+    <ul>
+    <!-- daftar link menuju bagian tabel informasi kependudukan -->
+      <li><a href="#peta">Peta Kabupaten Demak</a></li>
+      <li><a href="#penduduk">Penduduk</a></li>
+      <li><a href="#geografi">Geografi & Iklim</a></li>
+      <li><a href="#pemerintahan">Pemerintahan</a></li>
+      <li><a href="#sosial">Sosial</a></li>
+      <li><a href="#pertanian">Pertanian</a></li>
+      <li><a href="#industri">Industri</a></li>
+      <li><a href="#pariwisata">Pariwisata & Keuangan</a></li>
+      <!-- link-link menuju bagian tabel informasi kependudukan -->
+    </ul>
+    <!-- menutup kode daftar link menuju bagian tabel informasi kependudukan -->
+  </div>
+  <!-- menutup kode sidebar yang berisi link-link menuju bagian tabel informasi kependudukan -->
+
+  <div class="content" id="penduduk">
+    <!-- konten utama yang berisi tabel informasi kependudukan -->
+    <h3 style="text-align:center;">Tabel Informasi Kependudukan Tahun 2023</h3>
+    <!-- judul tabel informasi kependudukan -->
+    <input type="text" id="searchInput" placeholder="Cari Kecamatan..." 
+      style="padding: 8px; width: 50%; border: 1px solid #ccc; border-radius: 6px; margin:10px 0;">
+    <!-- kolom pencarian untuk mencari kecamatan dalam tabel dan mengatur dimensi serta tampilan pada bar pencarian kecamatan -->
+
+    <table>
+      <!-- tabel informasi kependudukan -->
+      <tr><th>Kecamatan</th><th>Luas Wilayah (km²)</th><th>Jumlah Penduduk</th><th>Kepadatan Penduduk</th></tr>
+      <tr><td>Bonang</td><td>83,24</td><td>109.185</td><td>1.311,69</td></tr>
+      <tr><td>Demak</td><td>61,13</td><td>112.974</td><td>1.848,09</td></tr>
+      <tr><td>Dempet</td><td>61,61</td><td>61.922</td><td>1.005,06</td></tr>
+      <tr><td>Gajah</td><td>47,83</td><td>54.126</td><td>1.131,63</td></tr>
+      <tr><td>Guntur</td><td>57,53</td><td>89.845</td><td>1.561,71</td></tr>
+      <tr><td>Karanganyar</td><td>67,76</td><td>79.809</td><td>1.177,82</td></tr>
+      <tr><td>Karangawen</td><td>66,95</td><td>97.572</td><td>1.457,39</td></tr>
+      <tr><td>Karangtengah</td><td>51,55</td><td>71.284</td><td>1.382,81</td></tr>
+      <tr><td>Kebonagung</td><td>41,99</td><td>42.411</td><td>1.010,02</td></tr>
+      <tr><td>Mijen</td><td>50,29</td><td>60.323</td><td>1.199,5</td></tr>
+      <tr><td>Mranggen</td><td>72,22</td><td>179.998</td><td>2.492,35</td></tr>
+      <tr><td>Sayung</td><td>78,69</td><td>107.555</td><td>1.366,82</td></tr>
+      <tr><td>Wedung</td><td>98,76</td><td>85.327</td><td>1.474,2</td></tr>
+      <tr><td>Wonosalam</td><td>57,88</td><td>88.179</td><td>1.523,48</td></tr>
+      <!-- data informasi kependudukan per kecamatan di kabupaten demak per-kecamatan-->
+    </table>
+    <!-- menutup kode tabel informasi kependudukan -->
+  </div>
+  <!-- menutup kode konten utama yang berisi tabel informasi kependudukan -->
+</div>
+<!-- menutup kode kontainer utama yang membungkus sidebar dan konten yang letaknya disebelak kiri tabel -->
+
+<!-- ====== SCRIPT ====== -->
+<script>
+  // Pencarian dalam tabel (tetap sama)
+  document.getElementById("searchInput").addEventListener("keyup", function() {
+    let filter = this.value.toUpperCase();
+    let rows = document.querySelectorAll(".content table tr");
+    for (let i = 1; i < rows.length; i++) {
+      let kecamatanCell = rows[i].getElementsByTagName("td")[0];
+      if (kecamatanCell) {
+        let txtValue = kecamatanCell.textContent || kecamatanCell.innerText;
+        rows[i].style.display = txtValue.toUpperCase().indexOf(filter) > -1 ? "" : "none";
+      }
+    }
+  });
+/*Script untuk mengaturpencarian dalam tabel informasi kependudukan berdasarkan kecamatan jadi pengguna website dapat melakukan mencarian nama kecamatan pada bar cari kecamatan..*/
+  // 🔍 Pencarian Global di Navbar
+  const globalSearch = document.getElementById("globalSearch");
+  globalSearch.addEventListener("keyup", function() {
+    let keyword = this.value.toLowerCase();
+    let elements = document.querySelectorAll("body *:not(script):not(style):not(input)");
+    elements.forEach(el => el.classList.remove("highlight"));
+    if (keyword.trim() === "") return;
+/*Script untuk mengatur pencarian global di navbar jadi pengguna website dapat melakukan pencarian kata kunci di seluruh halaman website*/
+    elements.forEach(el => {
+      if (el.children.length === 0 && el.textContent.toLowerCase().includes(keyword)) {
+        el.classList.add("highlight");
+      }
+    });
+  });
+  /*Script untuk menyorot elemen yang mengandung kata kunci yang dicari di seluruh halaman website dengan menambahkan kelas highlight pada elemen tersebut*/
+</script>
+<!-- menutup kode script untuk pencarian dalam tabel dan pencarian global di navbar -->
+
+<!-- ====== FOOTER KONTAK ====== -->
+<div class="footer" id="kontak">
+  <!-- membuat footer yang berisi informasi kontak dan peta lokasi kantor pemerintah kabupaten demak -->
+  <div class="footer-info" style="
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    max-width: 1200px;
+    margin: 20px auto;
+  ">
+  <!-- tempat untuk membungkus informasi footer yang diatur dalam grid 4 kolom -->
+    <div class="footer-box">
+      <!-- kotak informasi alamat di footer -->
+      <h4>Alamat</h4>
+      <!-- judul kotak informasi alamat di footer -->
+      <p>Pemerintah Kabupaten Demak<br>Jl. Kyai Singkil No. 1, Demak, Jawa Tengah</p>
+      <p>Website: www.demakkab.go.id</p>
+      <!-- menutup kode paragraf alamat di footer -->
+    </div>
+    <!-- menutup kode kotak informasi alamat di footer -->
+
+    <div class="footer-box">
+      <!-- kotak informasi kode pos di footer -->
+      <h4>Kode Pos</h4>
+      <!-- judul kotak informasi kode pos di footer -->
+      <p>59511</p>
+      <!-- membuka paragraf footer yang berisi kode pos yaitu "59511" dan menutup paragraf tersebut -->
+    </div>
+    <!-- menutup kode kotak informasi kode pos di footer -->
+
+    <div class="footer-box">
+      <!-- kotak informasi kontak di footer -->
+      <h4>Kontak</h4>
+      <!-- judul kotak informasi kontak di footer -->
+      <p>Telp: (0291) 681018<br>Email: info@demakkab.go.id</p>
+      <!-- membuka paragraf footer yang berisi informasi kontak serta email dan menutup paragraf tersebut -->
+    </div>
+    <!-- menutup kode kotak informasi kontak di footer -->
+    <div class="footer-box">
+      <!-- kotak informasi sumber data di footer -->
+      <h4>Sumber Data</h4>
+      <!-- judul kotak informasi sumber data di footer -->
+      <p><strong>BPS Kabupaten Demak</strong><br>© 2024 Sistem Informasi Statistik</p>
+      <!-- membuka paragraf footer yang berisi informasi sumber data dan menutup paragraf tersebut -->
+    </div>
+    <!-- menutup kode kotak informasi sumber data di footer -->
+    
+    <div class="footer-box">
+      <!-- kotak peta lokasi kantor pemerintah kabupaten demak di footer -->
+      <h4>Lokasi Kantor Kabupaten Demak</h4>
+      <!-- judul kotak peta lokasi kantor pemerintah kabupaten demak di footer -->
+      <div id="map" style="width:100%; height:180px; border-radius:8px; box-shadow:0 0 6px rgba(0,0,0,0.3);"></div>
+      <!-- div khusus yang akan menampilkan peta lokasi kantor pemerintah kabupaten demak pada open street map di footer -->
+      <!-- menutup kode div khusus yang akan menampilkan peta lokasi kantor pemerintah kabupaten demak di footer -->
+    </div>
+    <!-- menutup kode kotak peta lokasi kantor pemerintah kabupaten demak di footer -->
+  <!--  menutup kode tempat untuk membungkus informasi footer yang diatur dalam grid 4 kolom -->
+  </div>
+  <!-- menutup kode footer yang berisi informasi kontak dan peta lokasi kantor pemerintah kabupaten demak -->
+</div>
+<!-- menutup kode footer kontak -->
+
+<!-- ✅ SCRIPT PETA GOOGLE MAPS MODE OSM (SUDAH GABUNG SEKALIAN) -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<!-- Leaflet CSS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<!-- Leaflet JS -->
+
+<script>
+  // Jalankan setelah Leaflet dan setelah elemen map ada
+  var demakCoordinates = [-6.89733, 110.64085]; // ✅ Koordinat sesuai link Google Maps
+
+  var map = L.map('map').setView(demakCoordinates, 18);
+
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 20,
+    attribution: '© OpenStreetMap'
+  }).addTo(map);
+
+  L.marker(demakCoordinates)
+    .addTo(map)
+    .bindPopup("<b>Kantor Pemerintah Kabupaten Demak</b><br>Lokasi Resmi Pemerintahan.")
+    .openPopup();
+    /* script untuk menampilkan peta lokasi kantor pemerintah kabupaten demak pada open street map di footer */
+</script>
+<!-- menutup kode script peta google maps mode osm -->
+
+</body>
+<!-- menutup kode body pada website HTML -->
+</html>
+<!-- menutup kode website HTML5 -->
